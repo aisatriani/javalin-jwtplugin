@@ -1,12 +1,53 @@
+import com.vanniktech.maven.publish.JavaLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
 }
 
 group = 'id.ais.javalinjwt'
-version = '1.0'
+version = '0.1.1'
 
 repositories {
     mavenCentral()
+}
+
+mavenPublishing {
+
+
+    publishToMavenCentral(true)
+    signAllPublications()
+
+    coordinates("io.github.aisatriani", "javalin-jwtplugin", "0.1.1")
+
+    pom {
+        name = "Javalin JWT Plugin"
+        description = "Simplify javalin jwt plugin implementation"
+        inceptionYear = "2026"
+        url = "https://github.com/aisatriani/javalin-jwtplugin/"
+        licenses {
+            license {
+                name = "MIT License"
+                url = "https://opensource.org/licenses/MIT"
+                distribution = "repo"
+            }
+        }
+        developers {
+            developer {
+                id = "aisatriani"
+                name = "M Kharis Mansur"
+                url = "https://github.com/aisatriani/"
+            }
+        }
+        scm {
+            url = "https://github.com/aisatriani/javalin-jwtplugin/"
+            connection = "scm:git:git://github.com/aisatriani/javalin-jwtplugin.git"
+            developerConnection = "scm:git:ssh://git@github.com/aisatriani/javalin-jwtplugin.git"
+        }
+    }
+
 }
 
 dependencies {

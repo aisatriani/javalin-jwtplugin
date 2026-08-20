@@ -1,7 +1,3 @@
-import com.vanniktech.maven.publish.JavaLibrary
-import com.vanniktech.maven.publish.JavadocJar
-import com.vanniktech.maven.publish.SourcesJar
-
 plugins {
     id 'java-library'
     id 'com.vanniktech.maven.publish' version '0.37.0'

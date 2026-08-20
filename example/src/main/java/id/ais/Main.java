@@ -13,18 +13,21 @@ public class Main {
 
     public static Javalin app() {
         return Javalin.create(config -> {
+            // register plugin jwt
             config.registerPlugin(new JavalinJwtPlugin(jwtConfig -> {
-                jwtConfig.secretKey = "secret-key-using-hmac512-place-here";
+                jwtConfig.secretKey = "secret-key-using-algorithm-hmac512-place-here";
             }));
+            // jika role tidak di definisikan dianggap route ini ada public routes
             config.routes.get("/",ctx -> {
                 ctx.result("welcome");
             });
+            //akan melakukan pengecekan akses jika Role di definisikan
+            config.routes.get("/protected", ProtectedRoute::index, Role.AUTHENTICATED);
             config.routes.post("/auth/login", AuthController::login);
             config.routes.apiBuilder(() -> {
                path("/protected",()->{
                    get(ctx -> {
-                       var email = ctx.with(JavalinJwtPlugin.class).getClaim("email");
-                       ctx.json(Map.of("message","welcome " + email));
+                       ctx.json(Map.of("message","welcome protected user" ));
                    }, JwtRole.MEMBER);
                });
             });

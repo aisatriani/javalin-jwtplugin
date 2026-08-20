@@ -1,0 +1,3 @@
+rootProject.name = 'javalin-jwt-plugin'
+include 'jwt-plugin'
+include 'example'

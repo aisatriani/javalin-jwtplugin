@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'id.ais.javalinjwt'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly("io.javalin:javalin:7.2.3")
+    api("com.auth0:java-jwt:4.6.0")
+    testImplementation "org.mockito:mockito-core:5.+"
+    testImplementation("io.javalin:javalin:7.2.3")
+    testImplementation("io.javalin:javalin-testtools:7.2.3")
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}

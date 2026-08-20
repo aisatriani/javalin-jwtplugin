@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+group = 'id.ais'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(platform("io.javalin:javalin-bom:7.2.3"))
+    implementation("io.javalin:javalin-bundle")
+    implementation(project(':jwt-plugin'))
+    testImplementation 'io.rest-assured:rest-assured:6.0.1'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
